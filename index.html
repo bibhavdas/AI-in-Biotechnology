@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Biotechnology - Exam Solutions</title>
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --bg-color: #f8f9fa;
+            --text-main: #111827;
+            --text-secondary: #374151;
+            --card-bg: rgba(255, 255, 255, 0.90); /* Increased opacity for better contrast */
+            --card-border: rgba(255, 255, 255, 0.6);
+            --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+            --highlight: #2563eb;
+            --blur-amt: blur(16px);
+        }
+
+        .dark-theme {
+            /* Dark Mode Variables */
+            --bg-color: #0f0f0f;
+            --text-main: #f9fafb;
+            --text-secondary: #d1d5db;
+            --card-bg: rgba(20, 20, 20, 0.75);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+            --highlight: #60a5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            color: var(--text-main);
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 50px;
+            font-size: 16px; /* Base font size */
+        }
+
+        /* --- Background Glass Shards --- */
+        .glass-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shard {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05); /* Very subtle in light mode */
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Light Mode: Colorful transparent glass */
+        .shard-1 { top: 5%; left: -2%; width: 400px; height: 400px; background: rgba(59, 130, 246, 0.08); transform: rotate(15deg); border-radius: 60px; }
+        .shard-2 { top: 30%; right: -5%; width: 350px; height: 350px; background: rgba(139, 92, 246, 0.08); transform: rotate(-10deg); border-radius: 50%; }
+        .shard-3 { bottom: -5%; left: 10%; width: 300px; height: 300px; background: rgba(16, 185, 129, 0.08); transform: rotate(45deg); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+        .shard-4 { top: 10%; right: 15%; width: 200px; height: 200px; background: rgba(245, 158, 11, 0.08); transform: rotate(20deg); border-radius: 30px; }
+
+        /* Dark Mode: Neon Glow Effect */
+        .dark-theme .shard {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(0px);
+        }
+        .dark-theme .shard-1 { border: 2px solid #3b82f6; box-shadow: 0 0 25px #3b82f6, inset 0 0 15px rgba(59, 130, 246, 0.2); }
+        .dark-theme .shard-2 { border: 2px solid #8b5cf6; box-shadow: 0 0 25px #8b5cf6, inset 0 0 15px rgba(139, 92, 246, 0.2); }
+        .dark-theme .shard-3 { border: none; background: rgba(16, 185, 129, 0.05); filter: drop-shadow(0 0 15px #10b981); }
+        .dark-theme .shard-4 { border: 2px solid #f59e0b; box-shadow: 0 0 25px #f59e0b, inset 0 0 15px rgba(245, 158, 11, 0.2); }
+
+        /* --- Layout --- */
+        .container {
+            width: 95%; /* Occupy 95% of the screen width */
+            max-width: 1200px; /* Cap it at 1200px for huge screens */
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Header Controls */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            backdrop-filter: var(--blur-amt);
+            padding: 25px 35px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 { margin: 0; font-size: 2rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            cursor: pointer;
+            border: 1px solid var(--text-secondary);
+            background: rgba(255,255,255,0.1);
+            color: var(--text-main);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        button:hover { background: rgba(125,125,125,0.15); transform: translateY(-1px); }
+        
+        button.active {
+            background: var(--highlight);
+            color: white;
+            border-color: var(--highlight);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
+        }
+
+        /* Mode Switch Group */
+        .mode-switch {
+            display: flex;
+            background: rgba(125,125,125,0.1);
+            padding: 4px;
+            border-radius: 14px;
+        }
+        
+        .mode-switch button {
+            border: none;
+            padding: 8px 16px;
+            margin: 0;
+            font-size: 0.9rem;
+            background: transparent;
+            box-shadow: none;
+        }
+        
+        .mode-switch button.active {
+            background: var(--card-bg);
+            color: var(--highlight);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Question Cards */
+        .q-card {
+            background: var(--card-bg);
+            backdrop-filter: var(--blur-amt);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 35px 40px; /* More padding for better readability */
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .q-card:hover {
+            transform: translateY(-3px); /* Subtle lift on hover */
+            box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .q-badge {
+            display: inline-block;
+            background: var(--highlight);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.5rem; /* Larger headings */
+            line-height: 1.4;
+            color: var(--text-main);
+            border-bottom: 2px solid rgba(125,125,125,0.1);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Content Visibility Logic */
+        .summary-content { display: none; }
+        .detailed-content { display: block; }
+        body.view-summary .summary-content { display: block; }
+        body.view-summary .detailed-content { display: none; }
+
+        /* Typography */
+        p { line-height: 1.8; margin-bottom: 18px; font-size: 1.1rem; } /* Slightly larger body text */
+        ul, ol { padding-left: 25px; line-height: 1.8; margin-bottom: 18px; font-size: 1.1rem; }
+        li { margin-bottom: 10px; }
+        strong { color: var(--highlight); }
+
+        /* Schematic */
+        .schematic {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .box {
+            border: 2px solid var(--text-main);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+        }
+        .arrow { font-size: 24px; color: var(--highlight); }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+            padding-bottom: 20px;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .container {
+                width: 100%; /* Full width on mobile */
+                padding: 10px;
+            }
+            
+            header {
+                flex-direction: column;
+                align-items: stretch; /* Stretch to fill width */
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .header-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .mode-switch {
+                width: 100%;
+                justify-content: center;
+            }
+            .mode-switch button { flex: 1; } /* Evenly split buttons */
+            
+            #theme-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            h1 { font-size: 1.6rem; text-align: center; }
+            h2 { font-size: 1.3rem; }
+            
+            .q-card {
+                padding: 25px 20px; /* Reduced padding on mobile to save space */
+                border-radius: 16px;
+            }
+
+            .schematic { flex-direction: column; gap: 8px; }
+            .arrow { transform: rotate(90deg); }
+            
+            /* Hide giant shards on mobile to improve performance/readability */
+            .shard-1, .shard-2 { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Glass Shards -->
+    <div class="glass-container">
+        <div class="shard shard-1"></div>
+        <div class="shard shard-2"></div>
+        <div class="shard shard-3"></div>
+        <div class="shard shard-4"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>AI in Biotechnology</h1>
+            
+            <div class="header-controls">
+                <div class="mode-switch">
+                    <button class="active" id="btn-detailed" onclick="setMode('detailed')">Detailed</button>
+                    <button id="btn-summary" onclick="setMode('summary')">Summarised</button>
+                </div>
+                
+                <button onclick="toggleTheme()" id="theme-btn">
+                    <span id="icon">🌙</span> Dark Mode
+                </button>
+            </div>
+        </header>
+
+        <!-- Q1 -->
+        <div class="q-card">
+            <span class="q-badge">5-6 Marks</span>
+            <h2>Q.1) Write down the drawbacks & limitations of AI tools that are applied in the field of biotechnology.</h2>
+            
+            <!-- Detailed Answer -->
+            <div class="detailed-content">
+                <p>While Artificial Intelligence has revolutionized biotechnology, it faces significant hurdles that limit its current application:</p>
+                <p><strong>1. Data Quality and Availability:</strong> AI models require massive datasets to learn effectively. In biotechnology, high-quality, annotated data is often scarce. Biological data is inherently "noisy" due to experimental variability. If training data is flawed ("Garbage In"), predictions will be unreliable ("Garbage Out").</p>
+                <p><strong>2. The "Black Box" Problem:</strong> Many Deep Learning models provide an answer but cannot explain <em>why</em>. In medicine, understanding the biological mechanism is crucial. Regulatory bodies like the FDA struggle to approve treatments if the underlying reasoning cannot be audited.</p>
+                <p><strong>3. Algorithmic Bias:</strong> Models are only as good as their training data. If a genomic model is trained primarily on European populations, it may fail to accurately predict disease risks for other ethnicities.</p>
+                <p><strong>4. Computational Cost:</strong> Training large bio-models (like AlphaFold) requires immense computational power and energy, making it inaccessible for smaller labs.</p>
+                <p><strong>5. Biological Complexity:</strong> Biology is stochastic (random) and dynamic. AI often struggles to account for complex interactions within a cell, such as changing pH or temperature, which can alter results in real life.</p>
+            </div>
+
+            <!-- Summary Answer -->
+            <div class="summary-content">
+                <ul>
+                    <li><strong>Data Scarcity:</strong> Lack of high-quality, annotated biological datasets.</li>
+                    <li><strong>Interpretability:</strong> The "Black Box" nature of AI makes it hard to explain medical decisions to doctors or regulators.</li>
+                    <li><strong>Bias:</strong> Models trained on specific populations may not work globally.</li>
+                    <li><strong>Cost:</strong> Extremely high computational resources are required.</li>
+                    <li><strong>Complexity:</strong> AI models often fail to capture the dynamic, random nature of living biological systems.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-card">
+            <span class="q-badge">5 Marks</span>
+            <h2>Q.2) Describe the role of AI in personalised medicines.</h2>
+            
+            <div class="detailed-content">
+                <p>AI plays a pivotal role in the transition from "one-size-fits-all" to precision medicine:</p>
+                <ul>
+                    <li><strong>Pharmacogenomics:</strong> AI analyzes a patient's genetic profile to predict drug metabolism. It identifies if a patient will metabolize a drug too quickly (ineffective) or too slowly (toxic).</li>
+                    <li><strong>Dosage Optimization:</strong> Algorithms calculate precise dosages based on age, weight, kidney function, and genetics (e.g., Warfarin dosing).</li>
+                    <li><strong>Targeted Therapies:</strong> In oncology, AI matches tumor mutations to specific immunotherapies, ensuring the right patient gets the right drug.</li>
+                    <li><strong>Digital Twins:</strong> Creating virtual physiological models of patients to simulate drug responses before actual administration.</li>
+                    <li><strong>Risk Profiling:</strong> Predicting susceptibility to chronic diseases (like diabetes) years in advance using lifestyle and genetic data.</li>
+                </ul>
+            </div>
+
+            <div class="summary-content">
+                <p>AI enables precision medicine by:</p>
+                <ul>
+                    <li><strong>Predicting Drug Response:</strong> Using genetics to avoid adverse reactions.</li>
+                    <li><strong>Customizing Dosage:</strong> Tailoring amounts to individual metabolism.</li>
+                    <li><strong>Matching Therapies:</strong> Identifying specific drugs for specific tumor mutations.</li>
+                    <li><strong>Preventative Care:</strong> Forecasting disease risk early for lifestyle intervention.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-card">
+            <span class="q-badge">10 Marks</span>
+            <h2>Q.3) What are the challenges & opportunity of AI in smart agricultural practice & solutions.</h2>
+            
+            <div class="detailed-content">
+                <p><strong>Opportunities:</strong></p>
+                <ul>
+                    <li><strong>Precision Farming:</strong> Using drones/sensors to apply water and chemicals only where needed, reducing waste and cost.</li>
+                    <li><strong>Disease Detection:</strong> Computer vision detects pests/fungi on leaves early, allowing localized treatment.</li>
+                    <li><strong>Yield Prediction:</strong> Forecasting harvest size using weather/satellite data to help economic planning.</li>
+                    <li><strong>Accelerated Breeding:</strong> predicting cross-breeding outcomes to create resistant crops faster.</li>
+                </ul>
+                <p><strong>Challenges:</strong></p>
+                <ul>
+                    <li><strong>Connectivity:</strong> Rural areas often lack the high-speed internet needed for IoT/Cloud AI.</li>
+                    <li><strong>Data Heterogeneity:</strong> Combining satellite, weather, and soil data is technically difficult.</li>
+                    <li><strong>Cost:</strong> High initial investment for smart machinery is difficult for small farmers.</li>
+                    <li><strong>Expertise Gap:</strong> Farmers often lack the technical skills to operate complex AI systems.</li>
+                </ul>
+            </div>
+
+            <div class="summary-content">
+                <p><strong>Pros:</strong> Reduces chemical use via Precision Farming, detects crop diseases early via Computer Vision, and predicts yields for better planning.</p>
+                <p><strong>Cons:</strong> Requires expensive hardware, relies on internet often missing in rural areas, and requires technical skills that farmers may not possess.</p>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-card">
+            <span class="q-badge">2+3 Marks</span>
+            <h2>Q.4) Define the deep learning approach. How this method is applied to detect biomarker for cancer?</h2>
+            
+            <div class="detailed-content">
+                <p><strong>Definition:</strong> Deep Learning is a subset of Machine Learning inspired by the human brain. It uses multi-layered Artificial Neural Networks (ANNs) to automatically learn high-level features from raw data (like images/DNA) without manual feature extraction.</p>
+                <p><strong>Application in Cancer:</strong></p>
+                <ul>
+                    <li><strong>Digital Pathology:</strong> Deep learning (CNNs) analyzes tissue slides to find subtle visual patterns of tumor aggressiveness that pathologists might miss.</li>
+                    <li><strong>Genomics:</strong> It processes sequencing data to identify non-linear mutational signatures or gene expression changes that serve as early biomarkers (e.g., in liquid biopsies).</li>
+                </ul>
+            </div>
+
+            <div class="summary-content">
+                <p><strong>Deep Learning</strong> uses multi-layered neural networks to learn patterns from data automatically.</p>
+                <p>It detects cancer biomarkers by analyzing <strong>tissue images</strong> (identifying tumor shapes) and <strong>genomic sequences</strong> (finding mutation patterns) with higher sensitivity than human analysis.</p>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-card">
+            <span class="q-badge">2+3=5 Marks</span>
+            <h2>Q.5) Describe the salient features of AlphaFold and how this alphafold is used to predict the 3D structure of a protein.</h2>
+            
+            <div class="detailed-content">
+                <p><strong>Salient Features:</strong></p>
+                <ul>
+                    <li><strong>Transformer Architecture:</strong> Uses "attention mechanisms" to focus on relevant parts of the sequence.</li>
+                    <li><strong>Evolutionary History:</strong> Uses Multiple Sequence Alignment (MSA) to analyze how amino acids co-evolved over time.</li>
+                    <li><strong>End-to-End:</strong> A unified neural network that outputs 3D coordinates directly.</li>
+                </ul>
+                <p><strong>How it Predicts Structure:</strong></p>
+                <ol>
+                    <li>Takes amino acid sequence as input.</li>
+                    <li>Analyzes MSA to find co-evolving amino acids (implying physical proximity).</li>
+                    <li>Predicts distances and bond angles between atoms.</li>
+                    <li>Folds the chain into an energetically stable 3D structure with experimental-grade accuracy.</li>
+                </ol>
+            </div>
+
+            <div class="summary-content">
+                <p><strong>Features:</strong> Developed by DeepMind, it uses AI "Transformers" and evolutionary data to understand protein relationships.</p>
+                <p><strong>Method:</strong> It inputs a sequence, checks how amino acids evolved together to predict which ones touch in 3D space, and generates a highly accurate 3D model of the protein.</p>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-card">
+            <span class="q-badge">Note</span>
+            <h2>Q.6) Write short notes on neural networks & it's applications.</h2>
+            
+            <div class="detailed-content">
+                <p><strong>Neural Networks (ANNs):</strong> Computational models mimicking biological neurons. They consist of Input, Hidden, and Output layers. They learn via "backpropagation," adjusting mathematical weights to minimize errors in predictions.</p>
+                <p><strong>Applications:</strong></p>
+                <ul>
+                    <li><strong>Imaging:</strong> Detecting tumors in MRIs or counting cells.</li>
+                    <li><strong>Sequencing:</strong> Predicting gene promoters in DNA.</li>
+                    <li><strong>Drug Discovery:</strong> Predicting drug-target binding affinity.</li>
+                    <li><strong>Diagnostics:</strong> analyzing Electronic Health Records.</li>
+                </ul>
+            </div>
+
+            <div class="summary-content">
+                <p>Neural Networks are computing systems modeled after the human brain that learn from data. <strong>Applications</strong> include image recognition (medical scans), analyzing DNA sequences, and predicting how drugs interact with proteins.</p>
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q-card">
+            <span class="q-badge">5 Marks</span>
+            <h2>Q.7) Describe the ethical approach & aspects of AI in the field of medical biotechnology.</h2>
+            
+            <div class="detailed-content">
+                <ul>
+                    <li><strong>Data Privacy:</strong> Genomic data is unique and immutable. AI must ensure strict de-identification to prevent genetic discrimination.</li>
+                    <li><strong>Informed Consent:</strong> Patients must know if their data is training AI.</li>
+                    <li><strong>Equity/Fairness:</strong> AI must be trained on diverse populations to prevent racial bias in diagnosis.</li>
+                    <li><strong>Liability:</strong> Determining who is responsible (Doctor vs. AI developer) if a diagnosis is wrong.</li>
+                    <li><strong>Human Oversight:</strong> AI should assist, not replace, clinical judgment.</li>
+                </ul>
+            </div>
+
+            <div class="summary-content">
+                <p>Key ethical aspects include protecting <strong>patient privacy</strong> (genomic data security), ensuring <strong>fairness</strong> (avoiding bias against minorities), obtaining proper <strong>consent</strong>, and establishing clear <strong>liability</strong> for AI errors.</p>
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="q-card">
+            <span class="q-badge">4 Marks</span>
+            <h2>Q.8) Design an AI framework to predict a genetic disorder.</h2>
+            
+            <div class="detailed-content">
+                <ol>
+                    <li><strong>Input:</strong> Raw genomic data (SNPs or WGS) labeled as Case vs. Control.</li>
+                    <li><strong>Preprocessing:</strong> Quality control and Imputation (filling missing data).</li>
+                    <li><strong>Feature Extraction:</strong> Using PCA to select relevant genetic variants.</li>
+                    <li><strong>Model Training:</strong> Training a classifier (e.g., Random Forest) to associate variants with the disease.</li>
+                    <li><strong>Output:</strong> A probability score indicating disease risk.</li>
+                </ol>
+                <div class="schematic">
+                    <div class="box">Genomic Data</div><div class="arrow">→</div>
+                    <div class="box">Preprocessing</div><div class="arrow">→</div>
+                    <div class="box">Feature Select</div><div class="arrow">→</div>
+                    <div class="box">ML Model</div><div class="arrow">→</div>
+                    <div class="box">Risk Score</div>
+                </div>
+            </div>
+
+            <div class="summary-content">
+                <p>The framework pipeline: <strong>Input</strong> (Genomic Data) → <strong>Clean</strong> (Remove noise) → <strong>Select Features</strong> (Identify key mutations) → <strong>Train Model</strong> (Pattern recognition) → <strong>Output</strong> (Risk Prediction Score).</p>
+            </div>
+        </div>
+
+        <!-- Q7 Repeated -->
+        <div class="q-card">
+            <span class="q-badge">5 Marks</span>
+            <h2>Q.7) How AI can accelerate the process of drug discovery?</h2>
+            
+            <div class="detailed-content">
+                <ul>
+                    <li><strong>Target ID:</strong> Mining literature to find disease-causing proteins quickly.</li>
+                    <li><strong>Virtual Screening:</strong> Simulating billions of molecule interactions in silico instead of physical labs.</li>
+                    <li><strong>De Novo Design:</strong> Generative AI creates new optimized molecular structures.</li>
+                    <li><strong>ADMET Prediction:</strong> Predicting Toxicity early to "fail fast" and save money.</li>
+                    <li><strong>Trial Optimization:</strong> Selecting the best patients for clinical trials based on genetics.</li>
+                </ul>
+            </div>
+
+            <div class="summary-content">
+                <p>AI speeds up discovery by <strong>simulating lab tests</strong> (Virtual Screening), <strong>designing new molecules</strong> from scratch, and <strong>predicting toxicity</strong> early, saving years of research time.</p>
+            </div>
+        </div>
+
+        <!-- Q8 Repeated -->
+        <div class="q-card">
+            <span class="q-badge">2+2 Marks</span>
+            <h2>Q.8) What do you mean by the term model accuracy? Why this model accuracy and interpretability are very important in biomedical AI models?</h2>
+            
+            <div class="detailed-content">
+                <p><strong>Model Accuracy:</strong> The ratio of correct predictions to total predictions. It measures how often the AI is right.</p>
+                <p><strong>Importance:</strong></p>
+                <ul>
+                    <li><strong>Accuracy:</strong> In medicine, a False Negative can mean a missed cancer diagnosis (death). High accuracy is a safety requirement.</li>
+                    <li><strong>Interpretability:</strong> Doctors need to trust the AI. Knowing <em>why</em> an AI flagged a gene allows for biological verification and scientific discovery (glass box vs. black box).</li>
+                </ul>
+            </div>
+
+            <div class="summary-content">
+                <p><strong>Accuracy</strong> is the percentage of correct predictions. In medicine, high accuracy is vital to prevent fatal misdiagnoses. <strong>Interpretability</strong> is crucial so doctors understand <em>why</em> a decision was made, ensuring trust and safety.</p>
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="q-card">
+            <span class="q-badge">Concept</span>
+            <h2>Q.9) Why is machine learning important for AI based solutions?</h2>
+            
+            <div class="detailed-content">
+                <p>Machine Learning provides the ability to <strong>learn from data</strong> without being explicitly programmed. This is vital in biotech because biological data (genomics/proteomics) is:</p>
+                <ul>
+                    <li><strong>Too Complex:</strong> Non-linear interactions cannot be described by simple formulas.</li>
+                    <li><strong>Too High-Dimensional:</strong> Humans cannot process millions of gene variants manually.</li>
+                    <li><strong>Stochastic:</strong> ML handles the randomness of biology better than static rules.</li>
+                </ul>
+            </div>
+            
+            <div class="summary-content">
+                <p>It allows systems to handle the immense <strong>complexity and scale</strong> of biological data, finding patterns in millions of data points that humans cannot process manually.</p>
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="q-card">
+            <span class="q-badge">4 Marks</span>
+            <h2>Q.10) Schematically represent AI based prediction of antibiotic resistance in Bacteria.</h2>
+            
+            <div class="detailed-content">
+                <div class="schematic">
+                    <div class="box">Bacterial DNA Seq</div>
+                    <div class="arrow">→</div>
+                    <div class="box">Identify Resistance Genes</div>
+                    <div class="arrow">→</div>
+                    <div class="box">ML Classifier (SVM)</div>
+                    <div class="arrow">→</div>
+                    <div class="box">Prediction (Resistant/Susceptible)</div>
+                </div>
+                <p>The AI takes DNA, scans for known resistance markers (features), and classifies the strain as treatable or resistant.</p>
+            </div>
+
+            <div class="summary-content">
+                <p><strong>Schematic:</strong> [DNA Input] → [Feature Extraction (Resistance Genes)] → [AI Model] → [Output: Resistant vs Susceptible]</p>
+            </div>
+        </div>
+        
+        <!-- Q11 -->
+        <div class="q-card">
+             <span class="q-badge">Concept</span>
+             <h2>Q.11) State the role of AI in metabolic pathway prediction.</h2>
+             <div class="detailed-content">
+                 <p>AI analyzes enzyme sequences to predict how cells convert nutrients. It aids <strong>Metabolic Engineering</strong> by identifying bottlenecks in pathways, allowing scientists to edit bacteria to produce higher yields of biofuels or drugs (Flux Balance Analysis).</p>
+             </div>
+             <div class="summary-content">
+                 <p>AI predicts how cells process energy and nutrients, helping engineers optimize bacteria to produce valuable chemicals like biofuels.</p>
+             </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="q-card">
+            <span class="q-badge">Concept</span>
+            <h2>Q.12) How AI tools are used to analyse next generation sequencing data?</h2>
+            <div class="detailed-content">
+                <p>AI tools like DeepVariant are used for:</p>
+                <ul>
+                    <li><strong>Base Calling:</strong> Converting raw signals to DNA letters (A,C,T,G) accurately.</li>
+                    <li><strong>Variant Calling:</strong> Distinguishing real mutations from sequencing errors.</li>
+                    <li><strong>Assembly:</strong> Piecing together short reads into full genomes.</li>
+                </ul>
+            </div>
+            <div class="summary-content">
+                <p>AI is used to read raw DNA signals (Base Calling), identify mutations (Variant Calling), and assemble short DNA fragments into complete genomes.</p>
+            </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="q-card">
+            <span class="q-badge">10 Marks</span>
+            <h2>Q.13) Briefly analyse the ethical, legal and social implication of AI in biotechnology.</h2>
+            <div class="detailed-content">
+                <ul>
+                    <li><strong>Ethical:</strong> Concerns over "Designer Babies" and germline editing. Algorithmic bias leading to unequal health outcomes.</li>
+                    <li><strong>Legal:</strong> Intellectual Property issues (who owns AI-discovered drugs?). Liability in case of AI malpractice.</li>
+                    <li><strong>Social:</strong> The "Digital Divide" widening the gap between rich and poor nations. Job displacement for lab technicians.</li>
+                </ul>
+            </div>
+            <div class="summary-content">
+                <p><strong>Ethical:</strong> Designer babies and bias. <strong>Legal:</strong> Patent ownership and liability for errors. <strong>Social:</strong> Unequal access to technology and job loss.</p>
+            </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="q-card">
+            <span class="q-badge">10 Marks</span>
+            <h2>Q.14) Describe the role of AI in sustainable biomanufacturing and green biotechnology.</h2>
+            <div class="detailed-content">
+                <ul>
+                    <li><strong>Process Optimization:</strong> Real-time monitoring of fermentation to reduce energy and water use.</li>
+                    <li><strong>Enzyme Design:</strong> Creating enzymes that degrade plastics or work at lower temperatures.</li>
+                    <li><strong>Waste Reduction:</strong> Predicting batch failures early to prevent material waste.</li>
+                </ul>
+            </div>
+            <div class="summary-content">
+                <p>AI optimizes industrial fermentation to save energy, designs plastic-eating enzymes, and predicts failures to reduce waste.</p>
+            </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="q-card">
+            <span class="q-badge">4 Marks</span>
+            <h2>Q.15) How is the machine learning used in microbiome analysis?</h2>
+            <div class="detailed-content">
+                <p>ML helps parse complex metagenomic data to:</p>
+                <ul>
+                    <li><strong>Binning:</strong> Cluster DNA fragments to identify bacterial species.</li>
+                    <li><strong>Function:</strong> Predict metabolic roles of the bacteria.</li>
+                    <li><strong>Disease Link:</strong> Correlate gut bacteria patterns with diseases like obesity or depression.</li>
+                </ul>
+            </div>
+            <div class="summary-content">
+                <p>It identifies bacterial species in samples and links specific gut microbiome patterns to human diseases.</p>
+            </div>
+        </div>
+
+        <!-- Q16 -->
+        <div class="q-card">
+            <span class="q-badge">10 Marks</span>
+            <h2>Q.16) How will you develop an AI model for air quality monitoring in a laboratory?</h2>
+            <div class="detailed-content">
+                <ol>
+                    <li><strong>Sensors:</strong> Deploy IoT sensors for CO2, VOCs, and particulates.</li>
+                    <li><strong>Data:</strong> Stream data to the cloud.</li>
+                    <li><strong>Training:</strong> Train an Anomaly Detection model on "normal" air data.</li>
+                    <li><strong>Monitor:</strong> Real-time analysis of current air.</li>
+                    <li><strong>Action:</strong> If thresholds are breached (leak/failure), trigger alarms and ventilation.</li>
+                </ol>
+            </div>
+            <div class="summary-content">
+                <p>Deploy IoT sensors → Train AI on normal air data → Monitor real-time → AI triggers ventilation/alarms if dangerous chemicals or CO2 levels are detected.</p>
+            </div>
+        </div>
+
+        <!-- Q17 -->
+        <div class="q-card">
+            <span class="q-badge">Concept</span>
+            <h2>Q.17) Briefly mention ethical guidelines for AI in genomics.</h2>
+            <div class="detailed-content">
+                <p>Guidelines focus on <strong>Anonymity</strong> (preventing re-identification), <strong>Non-Discrimination</strong> (preventing insurers from using data), and <strong>Transparency</strong> in data usage.</p>
+            </div>
+            <div class="summary-content">
+                <p>Ensure patient anonymity, prevent genetic discrimination by employers/insurers, and be transparent about data use.</p>
+            </div>
+        </div>
+
+        <!-- Q18 -->
+        <div class="q-card">
+            <span class="q-badge">5 Marks</span>
+            <h2>Q.18) How is the AI based approach used to detect plant pathogen interaction.</h2>
+            <div class="detailed-content">
+                <ul>
+                    <li><strong>Visual:</strong> Computer vision on drones identifies leaf symptoms.</li>
+                    <li><strong>Molecular:</strong> AI predicts protein-protein interactions between the plant's immune system and the pathogen's effector proteins to breed resistance.</li>
+                </ul>
+            </div>
+            <div class="summary-content">
+                <p>It uses computer vision to spot visible disease on leaves and molecular models to predict how plant and pathogen proteins interact.</p>
+            </div>
+        </div>
+
+        <!-- Q19 -->
+        <div class="q-card">
+            <span class="q-badge">5 Marks</span>
+            <h2>Q.19) Mention the importance of problem definition in AI projects.</h2>
+            <div class="detailed-content">
+                <p>Defining the problem is the most critical step. A vague definition ("Cure cancer") fails. A specific definition ("Find binders for Protein X") determines the data strategy, algorithm choice, and success metrics (Accuracy vs Sensitivity).</p>
+            </div>
+            <div class="summary-content">
+                <p>It determines what data is collected and which algorithm is used. Without a specific problem definition, the AI project will lack direction and likely fail.</p>
+            </div>
+        </div>
+
+        <!-- Q20 -->
+        <div class="q-card">
+            <span class="q-badge">4 Marks</span>
+            <h2>Q.20) Discuss challenges in model deployment in healthcare.</h2>
+            <div class="detailed-content">
+                <ul>
+                    <li><strong>Integration:</strong> Connecting with old legacy Electronic Health Record (EHR) systems.</li>
+                    <li><strong>Workflow:</strong> Resistance from doctors to changing their routine.</li>
+                    <li><strong>Regulation:</strong> Difficulty getting approval for adaptive algorithms.</li>
+                </ul>
+            </div>
+            <div class="summary-content">
+                <p>Challenges include integrating with old hospital software, resistance from doctors, and navigating strict regulatory approvals.</p>
+            </div>
+        </div>
+
+        <!-- Q21 -->
+        <div class="q-card">
+            <span class="q-badge">Lifecycle</span>
+            <h2>Q.21) Discuss the stages of AI lifecycle with proper examples.</h2>
+            <div class="detailed-content">
+                <ol>
+                    <li><strong>Scoping:</strong> Defining the problem (e.g., predict protein folding).</li>
+                    <li><strong>Data Acquisition:</strong> Collecting sequences from databases.</li>
+                    <li><strong>Modeling:</strong> Training the algorithm (e.g., AlphaFold).</li>
+                    <li><strong>Evaluation:</strong> Testing accuracy against known structures.</li>
+                    <li><strong>Deployment:</strong> Releasing the tool for public use.</li>
+                    <li><strong>Monitoring:</strong> Updating the model as new data emerges.</li>
+                </ol>
+            </div>
+            <div class="summary-content">
+                <p>Scoping → Data Collection → Modeling/Training → Evaluation → Deployment → Monitoring/Maintenance.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Exam Solutions • 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('icon');
+            const themeBtn = document.getElementById('theme-btn');
+            
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                icon.textContent = '☀️';
+                themeBtn.innerHTML = '<span id="icon">☀️</span> Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.textContent = '🌙';
+                themeBtn.innerHTML = '<span id="icon">🌙</span> Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // View Mode Toggle
+        function setMode(mode) {
+            const body = document.body;
+            const btnDetail = document.getElementById('btn-detailed');
+            const btnSum = document.getElementById('btn-summary');
+
+            if (mode === 'summary') {
+                body.classList.add('view-summary');
+                btnSum.classList.add('active');
+                btnDetail.classList.remove('active');
+                localStorage.setItem('viewMode', 'summary');
+            } else {
+                body.classList.remove('view-summary');
+                btnDetail.classList.add('active');
+                btnSum.classList.remove('active');
+                localStorage.setItem('viewMode', 'detailed');
+            }
+        }
+
+        // Init Preferences
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            toggleTheme();
+        }
+
+        const savedMode = localStorage.getItem('viewMode');
+        if (savedMode === 'summary') {
+            setMode('summary');
+        }
+    </script>
+</body>
+</html>
